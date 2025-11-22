@@ -11,16 +11,16 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t python_hello_student_1:latest .'
+                sh 'sudo docker build -t python_hello_student_1:latest .'
             }
         }
 
         stage('Stop Old Container') {
             steps {
                 sh '''
-                if [ $(docker ps -q -f name=student_app) ]; then
-                    docker stop student_app
-                    docker rm student_app
+                if [ $(sudo docker ps -q -f name=python_hello_1) ]; then
+                    sudo docker stop python_hello_1
+                    sudo docker rm python_hello_1
                 fi
                 '''
             }
@@ -28,7 +28,7 @@ pipeline {
 
         stage('Run New Container') {
             steps {
-                sh 'docker run -d -p 5000:5000 --name student_app python_hello_student_1:latest'
+                sh 'sudo docker run -d -p 5000:5000 python_hello_1:latest'
             }
         }
 
