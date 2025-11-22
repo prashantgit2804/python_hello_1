@@ -5,13 +5,13 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/Dhavall45/python_hello_student.git'
+                git branch: 'main', url: 'https://github.com/prashantgit2804/python_hello_1.git'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t python_hello_student:latest .'
+                sh 'docker build -t python_hello_student_1:latest .'
             }
         }
 
@@ -28,7 +28,7 @@ pipeline {
 
         stage('Run New Container') {
             steps {
-                sh 'docker run -d -p 5000:5000 --name student_app python_hello_student:latest'
+                sh 'docker run -d -p 5000:5000 --name student_app python_hello_student_1:latest'
             }
         }
 
